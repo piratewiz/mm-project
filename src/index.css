@@ -1,0 +1,93 @@
+/* =============================================
+   Global styles for Mundo Mujer React app.
+   Tailwind CDN is loaded via index.html.
+   ============================================= */
+
+* {
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #E8ECF4;
+}
+
+/* ---------- Scrollbar hide ---------- */
+.scroll-hide::-webkit-scrollbar { display: none; }
+.scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ---------- Spinner ---------- */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.spinner {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 5px solid rgba(255,255,255,0.18);
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+
+/* ---------- Numeric keypad ---------- */
+.keypad-btn {
+  background: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  min-height: 60px;
+  transition: opacity 0.12s;
+  font-family: 'Inter', sans-serif;
+}
+.keypad-btn:active { opacity: 0.55; }
+
+/* ---------- Account card button ---------- */
+.account-card-btn {
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+}
+.account-card-btn:active { background: #F8F9FD; }
+
+/* ---------- Transfer row ---------- */
+.transfer-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.transfer-row:active { background: #F5F6FA; }
+
+/* ---------- Divider ---------- */
+.divider { height: 1px; background: #F0F2F7; margin: 0 16px; }
+
+/* ---------- Balance / discover cards ---------- */
+.balance-card {
+  background: linear-gradient(145deg, #1B3180 0%, #132460 100%);
+}
+.discover-card-1 {
+  background: linear-gradient(145deg, #1B3180 0%, #0F1D55 100%);
+}
+.discover-card-2 {
+  background: linear-gradient(145deg, #0097A7 0%, #006978 100%);
+}
+
+/* ---------- Continuar button transition ---------- */
+.btn-continuar {
+  transition: background 0.2s, color 0.2s;
+}

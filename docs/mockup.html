@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Mundo Mujer - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { font-family: 'Inter', sans-serif; }
+      body { background: #E8ECF4; }
+      .scroll-hide::-webkit-scrollbar { display: none; }
+      .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+      .balance-card {
+        background: linear-gradient(145deg, #1B3180 0%, #132460 100%);
+      }
+      .discover-card-1 {
+        background: linear-gradient(145deg, #1B3180 0%, #0F1D55 100%);
+      }
+      .discover-card-2 {
+        background: linear-gradient(145deg, #0097A7 0%, #006978 100%);
+      }
+      .nav-icon-active {
+        background: #1B3180;
+        border-radius: 14px;
+      }
+      .nav-icon-inactive {
+        background: #F0F2F7;
+        border-radius: 14px;
+      }
+      .section-gap { margin-top: 8px; }
+      /* Screen routing */
+      .screen { display: none; }
+      .screen.active { display: flex; flex-direction: column; flex: 1; }
+      /* Bottom nav */
+      #bottom-nav { display: none; }
+      #bottom-nav.visible { display: flex; }
+      .bnav-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px 8px; cursor: pointer; border: none; background: none; }
+      .bnav-label { font-size: 11px; color: #9CA3AF; }
+      .bnav-label.active-label { color: #1B3180; font-weight: 600; }
+      /* Transfer list rows */
+      .transfer-row { display: flex; align-items: center; gap: 14px; padding: 16px; cursor: pointer; transition: background 0.15s; }
+      .transfer-row:active { background: #F5F6FA; }
+      .divider { height: 1px; background: #F0F2F7; margin: 0 16px; }
+      /* Subflow header */
+      #header-subflow { display: none; }
+      /* Step bar */
+      #step-bar { display: none; }
+      /* Account cards in producto-origen */
+      .account-card-btn { width:100%; padding:16px; display:flex; align-items:center; gap:12px; text-align:left; background:none; border:none; cursor:pointer; }
+      .account-card-btn:active { background: #F8F9FD; }
+      /* Numeric keypad */
+      .keypad-btn { background: white; border: none; border-radius: 12px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.10); min-height: 60px; transition: opacity 0.12s; }
+      .keypad-btn:active { opacity: 0.55; }
+      .keypad-empty { background: transparent !important; box-shadow: none !important; cursor: default; }
+      .keypad-digit { font-size: 23px; font-weight: 400; color: #111827; line-height: 1; }
+      .keypad-sub { font-size: 8px; color: #9CA3AF; letter-spacing: 0.12em; margin-top: 2px; }
+      /* Spinner */
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body class="flex justify-center min-h-screen">
+    <!-- Mobile frame: max 390px -->
+    <div class="w-full max-w-[390px] min-h-screen flex flex-col bg-[#EEF0F7]">
+
+      <!-- ── HEADER: LOGO + ICONS ── -->
+      <div id="header-main" class="bg-white px-4 py-3 flex items-center justify-between flex-shrink-0">
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+          <!-- Globe logo placeholder -->
+          <div class="w-[46px] h-[46px] rounded-full overflow-hidden flex-shrink-0" style="background: radial-gradient(circle at 40% 40%, #FFD700 0%, #F5A800 40%, #1B3180 65%, #0F1D55 100%);">
+            <svg viewBox="0 0 46 46" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="23" cy="23" r="22" fill="#1B3180"/>
+              <!-- Continentes (silueta America del Sur) -->
+              <path d="M16 10 Q18 8 21 9 L22 14 Q24 16 22 20 L20 26 Q19 30 21 33 L20 36 Q17 35 15 32 Q12 28 13 22 Q12 17 16 10Z" fill="#FFD700" opacity="0.85"/>
+              <path d="M24 9 Q27 8 29 10 L30 14 Q31 16 29 18 L28 20 Q30 22 29 25 L27 27 Q25 24 24 20 L23 15 Z" fill="#FFD700" opacity="0.7"/>
+              <!-- Meridianos -->
+              <ellipse cx="23" cy="23" rx="14" ry="22" fill="none" stroke="rgba(255,215,0,0.35)" stroke-width="1"/>
+              <line x1="1" y1="23" x2="45" y2="23" stroke="rgba(255,215,0,0.35)" stroke-width="1"/>
+              <line x1="1" y1="15" x2="45" y2="15" stroke="rgba(255,215,0,0.2)" stroke-width="0.8"/>
+              <line x1="1" y1="31" x2="45" y2="31" stroke="rgba(255,215,0,0.2)" stroke-width="0.8"/>
+              <circle cx="23" cy="23" r="22" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-[#1B3180] font-bold text-[15px] leading-tight">Mundo Mujer</div>
+            <div class="text-[#F5A800] text-[10px] font-semibold leading-tight">El Banco de la Comunidad</div>
+          </div>
+        </div>
+        <!-- Header icons -->
+        <div class="flex items-center gap-4">
+          <!-- Bell -->
+          <button type="button" class="relative" aria-label="Notificaciones">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-[#1B3180]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span class="absolute -top-[3px] -right-[3px] w-[8px] h-[8px] bg-red-500 rounded-full border border-white"></span>
+          </button>
+          <!-- Chat bubble -->
+          <button type="button" aria-label="Mensajes">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-[#1B3180]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── HEADER: SUBFLOW (Volver / Logo / X) ── -->
+      <div id="header-subflow" class="bg-white px-4 py-3 flex items-center justify-between flex-shrink-0">
+        <div class="flex-1 flex items-center">
+          <button type="button" id="btn-volver" class="flex items-center gap-[3px] text-[#1B3180] text-[14px] font-semibold" aria-label="Volver">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span>Volver</span>
+          </button>
+        </div>
+        <!-- Logo centered small -->
+        <div class="w-[38px] h-[38px] rounded-full overflow-hidden flex-shrink-0">
+          <svg viewBox="0 0 46 46" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="23" cy="23" r="22" fill="#1B3180"/>
+            <path d="M16 10 Q18 8 21 9 L22 14 Q24 16 22 20 L20 26 Q19 30 21 33 L20 36 Q17 35 15 32 Q12 28 13 22 Q12 17 16 10Z" fill="#FFD700" opacity="0.85"/>
+            <path d="M24 9 Q27 8 29 10 L30 14 Q31 16 29 18 L28 20 Q30 22 29 25 L27 27 Q25 24 24 20 L23 15 Z" fill="#FFD700" opacity="0.7"/>
+            <ellipse cx="23" cy="23" rx="14" ry="22" fill="none" stroke="rgba(255,215,0,0.35)" stroke-width="1"/>
+            <line x1="1" y1="23" x2="45" y2="23" stroke="rgba(255,215,0,0.35)" stroke-width="1"/>
+            <circle cx="23" cy="23" r="22" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="flex-1 flex items-center justify-end">
+          <button type="button" id="btn-cerrar" aria-label="Cerrar">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── SCROLLABLE CONTENT ── -->
+      <div class="flex-1 overflow-y-auto scroll-hide flex flex-col" id="app-scroll">
+
+        <!-- ════════════════════════════════
+             SCREEN: HOME (dashboard)
+             ════════════════════════════════ -->
+        <div id="screen-home" class="screen active">
+
+        <!-- ── GREETING ── -->
+        <div class="bg-white px-4 pt-5 pb-5">
+          <h1 class="text-[26px] font-bold text-gray-900 leading-tight">Hola, María López</h1>
+          <p class="text-[13px] text-gray-400 mt-[2px]">Es un gusto saludarte</p>
+        </div>
+
+        <!-- ── PRODUCTO DESTACADO ── -->
+        <div class="bg-white px-4 pt-5 pb-5 section-gap">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-[15px] font-bold text-gray-900">Producto destacado</h2>
+            <button type="button" aria-label="Actualizar producto">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#1B3180]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Balance card -->
+          <div class="balance-card rounded-[18px] px-5 py-5 relative overflow-hidden">
+            <!-- Decorative circles -->
+            <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full" style="background: rgba(255,255,255,0.06);"></div>
+            <div class="absolute -right-2 -top-10 w-24 h-24 rounded-full" style="background: rgba(255,255,255,0.05);"></div>
+            <!-- Star -->
+            <div class="absolute right-4 top-4">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="#FFD700">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <!-- Account info -->
+            <div>
+              <p class="text-white font-bold text-[15px]">Mi cuenta personal</p>
+              <p class="text-blue-200 text-[12px] mt-[2px]">Cuenta de ahorros</p>
+              <p class="text-blue-200 text-[12px]">No. 1234556777</p>
+            </div>
+            <!-- Balance -->
+            <div class="mt-4">
+              <p class="text-blue-200 text-[11px] uppercase tracking-wider">Saldo disponible</p>
+              <div class="flex items-center gap-2 mt-[4px]">
+                <span class="text-white text-[28px] font-bold leading-none tracking-tight">$2.343.365,26</span>
+                <button type="button" id="toggle-balance" aria-label="Mostrar/ocultar saldo">
+                  <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── TODOS TUS PRODUCTOS ── -->
+        <div class="bg-white px-4 pt-5 pb-5 section-gap">
+          <h2 class="text-[15px] font-bold text-gray-900 mb-3">Todos tus productos</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Cuentas -->
+            <div class="border border-gray-150 rounded-[14px] p-4 flex items-center gap-3" style="border-color: #E8EAF0;">
+              <div class="w-[40px] h-[40px] rounded-[10px] flex items-center justify-center flex-shrink-0" style="background: #EBF0FF;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#3B5BDB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-[13px] text-gray-900">Cuentas</p>
+                <p class="text-[11px] text-gray-400">2 productos</p>
+              </div>
+            </div>
+            <!-- CDT'S -->
+            <div class="border rounded-[14px] p-4 flex items-center gap-3" style="border-color: #E8EAF0;">
+              <div class="w-[40px] h-[40px] rounded-[10px] flex items-center justify-center flex-shrink-0" style="background: #FFF8E0;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#D4800A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-[13px] text-gray-900">CDT'S</p>
+                <p class="text-[11px] text-gray-400">1 inversión</p>
+              </div>
+            </div>
+            <!-- Créditos -->
+            <div class="border rounded-[14px] p-4 flex items-center gap-3" style="border-color: #E8EAF0;">
+              <div class="w-[40px] h-[40px] rounded-[10px] flex items-center justify-center flex-shrink-0" style="background: #FFF0E8;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#C05621]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-[13px] text-gray-900">Créditos</p>
+                <p class="text-[11px] text-gray-400">3 obligaciones</p>
+              </div>
+            </div>
+            <!-- Seguros -->
+            <div class="border rounded-[14px] p-4 flex items-center gap-3" style="border-color: #E8EAF0;">
+              <div class="w-[40px] h-[40px] rounded-[10px] flex items-center justify-center flex-shrink-0" style="background: #E0F7F4;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#0097A7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold text-[13px] text-gray-900">Seguros</p>
+                <p class="text-[11px] text-gray-400">1 póliza</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ¿QUÉ QUIERES HACER HOY? ── -->
+        <div class="bg-white px-4 pt-5 pb-5 section-gap">
+          <h2 class="text-[15px] font-bold text-gray-900 mb-3">¿Qué quieres hacer hoy?</h2>
+
+          <!-- Primary nav card -->
+          <div class="border rounded-[18px] overflow-hidden" style="border-color: #E8EAF0;">
+            <div class="grid grid-cols-4">
+              <!-- Inicio (active) -->
+              <button type="button" class="flex flex-col items-center gap-[6px] py-4 px-2">
+                <div class="nav-icon-active w-[48px] h-[48px] flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-semibold text-[#1B3180]">Inicio</span>
+              </button>
+              <!-- Pagar -->
+              <button type="button" class="flex flex-col items-center gap-[6px] py-4 px-2">
+                <div class="nav-icon-inactive w-[48px] h-[48px] flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] text-gray-500">Pagar</span>
+              </button>
+              <!-- Transferir -->
+              <button type="button" data-action="go-transferencias" class="flex flex-col items-center gap-[6px] py-4 px-2">
+                <div class="nav-icon-inactive w-[48px] h-[48px] flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] text-gray-500">Transferir</span>
+              </button>
+              <!-- Menú -->
+              <button type="button" class="flex flex-col items-center gap-[6px] py-4 px-2">
+                <div class="nav-icon-inactive w-[48px] h-[48px] flex items-center justify-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] text-gray-500">Menú</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Secondary quick actions row -->
+          <div class="grid grid-cols-3 mt-1">
+            <!-- Recargar PSE -->
+            <button type="button" class="flex flex-col items-center gap-[6px] py-3">
+              <div class="w-[52px] h-[52px] rounded-full flex items-center justify-center" style="background: #1B5E20;">
+                <svg viewBox="0 0 52 52" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="26" cy="26" r="26" fill="#1B5E20"/>
+                  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="11" font-weight="700" font-family="Inter,sans-serif">pse</text>
+                </svg>
+              </div>
+              <span class="text-[11px] text-gray-700 text-center leading-tight">Recargar PSE</span>
+            </button>
+            <!-- Retiro en corresponsal -->
+            <button type="button" class="flex flex-col items-center gap-[6px] py-3">
+              <div class="w-[52px] h-[52px] rounded-full border border-[#D0D5EE] bg-[#F0F2FA] flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-[#1B3180]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              <span class="text-[11px] text-gray-700 text-center leading-tight">Retiro en<br>corresponsal</span>
+            </button>
+            <!-- Ver todo -->
+            <button type="button" class="flex flex-col items-center gap-[6px] py-3">
+              <div class="w-[52px] h-[52px] rounded-full border border-[#D0D5EE] bg-[#F0F2FA] flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#1B3180]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                </svg>
+              </div>
+              <span class="text-[11px] text-gray-700 text-center leading-tight">Ver todo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── DESCUBRE MÁS ── -->
+        <div class="bg-white pt-5 pb-5 section-gap">
+          <h2 class="text-[15px] font-bold text-gray-900 mb-3 px-4">Descubre más</h2>
+          <div class="flex gap-3 overflow-x-auto scroll-hide px-4 pb-1">
+            <!-- Card 1: Protege tu negocio -->
+            <div class="discover-card-1 flex-shrink-0 w-[230px] rounded-[18px] px-5 py-5 relative overflow-hidden" style="min-height: 168px;">
+              <!-- Decorative blobs -->
+              <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full" style="background: rgba(255,255,255,0.07);"></div>
+              <div class="absolute right-8 -top-8 w-20 h-20 rounded-full" style="background: rgba(255,255,255,0.05);"></div>
+              <!-- Person silhouette -->
+              <div class="absolute right-2 bottom-0 w-[68px] h-[100px] opacity-40">
+                <svg viewBox="0 0 68 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                  <ellipse cx="34" cy="20" rx="15" ry="17" fill="rgba(255,255,255,0.5)"/>
+                  <path d="M8 100 Q10 65 34 58 Q58 65 60 100Z" fill="rgba(255,255,255,0.5)"/>
+                </svg>
+              </div>
+              <div class="relative z-10">
+                <p class="text-white font-bold text-[14px] leading-snug">Protege tu negocio</p>
+                <p class="text-blue-200 text-[11px] mt-[6px] leading-[1.5]">Descubre nuestros seguros<br>diseñados para emprendedoras<br>como tú.</p>
+                <button type="button" class="mt-4 px-4 py-[6px] rounded-full text-[11px] font-bold" style="background: #FFD700; color: #1B3180;">
+                  Conocer más
+                </button>
+              </div>
+            </div>
+            <!-- Card 2: Planifica tu futuro -->
+            <div class="discover-card-2 flex-shrink-0 w-[230px] rounded-[18px] px-5 py-5 relative overflow-hidden" style="min-height: 168px;">
+              <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full" style="background: rgba(255,255,255,0.07);"></div>
+              <div class="absolute right-8 -top-8 w-20 h-20 rounded-full" style="background: rgba(255,255,255,0.05);"></div>
+              <div class="absolute right-2 bottom-0 w-[68px] h-[100px] opacity-40">
+                <svg viewBox="0 0 68 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                  <ellipse cx="34" cy="20" rx="15" ry="17" fill="rgba(255,255,255,0.5)"/>
+                  <path d="M8 100 Q10 65 34 58 Q58 65 60 100Z" fill="rgba(255,255,255,0.5)"/>
+                </svg>
+              </div>
+              <div class="relative z-10">
+                <p class="text-white font-bold text-[14px] leading-snug">Planifica tu futuro</p>
+                <p class="text-teal-100 text-[11px] mt-[6px] leading-[1.5]">Descubre nuestros CDT's<br>diseñados para hacer<br>crecer tu dinero.</p>
+                <button type="button" class="mt-4 px-4 py-[6px] rounded-full text-[11px] font-bold" style="background: #FFD700; color: #006978;">
+                  Conocer más
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── SOLICITAR NUEVO PRODUCTO ── -->
+        <div class="bg-white px-4 pt-4 pb-4 section-gap">
+          <div class="rounded-[16px] px-4 py-4 flex items-center gap-3" style="background: #FFFBE8; border: 1px solid #FFE99A;">
+            <div class="w-[40px] h-[40px] bg-[#1B3180] rounded-[12px] flex items-center justify-center flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <p class="text-[#1B3180] font-bold text-[13px]">Solicitar nuevo producto</p>
+              <p class="text-gray-400 text-[11px] mt-[1px]">Créditos, cuentas y seguros</p>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ── FOOTER ── -->
+        <div class="px-4 py-6 text-center section-gap bg-[#EEF0F7]">
+          <p class="text-[#3B5BDB] text-[11px]">Último acceso: 13 mar 2026, 14:35 GTM-5</p>
+          <p class="text-[#3B5BDB] text-[11px] mt-1">IP:190.14.272.36</p>
+        </div>
+
+        </div><!-- /screen-home -->
+
+        <!-- ════════════════════════════════
+             SCREEN: TRANSFERENCIAS
+             ════════════════════════════════ -->
+        <div id="screen-transferencias" class="screen">
+
+          <!-- Title section -->
+          <div class="bg-white px-4 pt-6 pb-5">
+            <h1 class="text-[26px] font-bold text-gray-900 leading-tight">Transferencias</h1>
+            <p class="text-[13px] text-gray-400 mt-[3px]">Elige el tipo de transferencia</p>
+          </div>
+
+          <!-- Options list -->
+          <div class="bg-white mx-4 mt-3 rounded-[18px] overflow-hidden" style="border: 1px solid #ECEEF5;">
+
+            <!-- Cuenta Banco Mundo Mujer -->
+            <button type="button" data-action="go-producto-origen" class="transfer-row w-full text-left">
+              <div class="w-[46px] h-[46px] rounded-[14px] flex items-center justify-center flex-shrink-0" style="background: #EBF0FF;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-[#3B5BDB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                </svg>
+              </div>
+              <span class="flex-1 text-[14px] font-semibold text-gray-900">Cuenta Banco Mundo Mujer</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+            <div class="divider"></div>
+
+            <!-- Otros Bancos -->
+            <button type="button" class="transfer-row w-full text-left">
+              <div class="w-[46px] h-[46px] rounded-[14px] flex items-center justify-center flex-shrink-0" style="background: #EBF0FF;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-[#3B5BDB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+              </div>
+              <span class="flex-1 text-[14px] font-semibold text-gray-900">Otros Bancos</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+            <div class="divider" style="margin: 0 0;"></div>
+            <div class="h-3 bg-[#F5F6FA]"></div>
+            <div class="divider" style="margin: 0 0;"></div>
+
+            <!-- Transferir con llaves -->
+            <button type="button" class="transfer-row w-full text-left">
+              <div class="w-[46px] h-[46px] rounded-[14px] flex items-center justify-center flex-shrink-0" style="background: #E0F9F4;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-[#0097A7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                </svg>
+              </div>
+              <span class="flex-1 text-[14px] font-semibold text-gray-900">Transferir con llaves</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+            <div class="divider"></div>
+
+            <!-- Transferir con QR -->
+            <button type="button" class="transfer-row w-full text-left">
+              <div class="w-[46px] h-[46px] rounded-[14px] flex items-center justify-center flex-shrink-0" style="background: #E0F9F4;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-[#0097A7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                </svg>
+              </div>
+              <span class="flex-1 text-[14px] font-semibold text-gray-900">Transferir con QR</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+
+          </div><!-- /options list -->
+
+          <!-- Spacer to push content above bottom nav -->
+          <div class="flex-1"></div>
+
+        </div><!-- /screen-transferencias -->
+
+        <!-- ════════════════════════════════
+             SCREEN: PRODUCTO DE ORIGEN
+             ════════════════════════════════ -->
+        <div id="screen-producto-origen" class="screen">
+
+          <!-- Title -->
+          <div class="bg-white px-4 pt-6 pb-5">
+            <h1 class="text-[26px] font-bold text-gray-900 leading-tight">Producto de origen</h1>
+            <p class="text-[13px] text-gray-400 mt-[3px]">Elige la cuenta desde donde saldrá el dinero</p>
+          </div>
+
+          <!-- Cuenta personal -->
+          <div class="bg-white mx-4 mt-4 rounded-[18px] overflow-hidden" style="border: 1px solid #ECEEF5;">
+            <button type="button" data-action="go-producto-destino" class="account-card-btn">
+              <div class="w-[46px] h-[46px] rounded-[14px] flex items-center justify-center flex-shrink-0" style="background: #EBF0FF;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-[#3B5BDB]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold text-[14px] text-gray-900">Cuenta personal</p>
+                <p class="text-[12px] text-gray-400">Ahorro *6777</p>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <div style="height:1px; background:#F0F2F7; margin: 0 16px;"></div>
+            <div class="px-4 py-4">
+              <p class="text-[11px] text-gray-400 mb-[4px]">Saldo disponible</p>
+              <p class="text-[22px] font-bold text-gray-900 tracking-tight">$2.343.365,26</p>
+            </div>
+          </div>
+
+          <!-- Cuenta de negocio -->
+          <div class="bg-white mx-4 mt-3 rounded-[18px] overflow-hidden" style="border: 1px solid #ECEEF5;">
+            <button type="button" data-action="go-producto-destino" class="account-card-btn">
+              <div class="w-[46px] h-[46px] rounded-[14px] flex items-center justify-center flex-shrink-0" style="background: #FFF8E0;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-[#D4800A]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold text-[14px] text-gray-900">Cuenta de negocio</p>
+                <p class="text-[12px] text-gray-400">Ahorro *5643</p>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <div style="height:1px; background:#F0F2F7; margin: 0 16px;"></div>
+            <div class="px-4 py-4">
+              <p class="text-[11px] text-gray-400 mb-[4px]">Saldo disponible</p>
+              <p class="text-[22px] font-bold text-gray-900 tracking-tight">$12.343.365,00</p>
+            </div>
+          </div>
+
+          <div class="flex-1"></div>
+        </div><!-- /screen-producto-origen -->
+
+        <!-- ════════════════════════════════
+             SCREEN: PRODUCTO DE DESTINO (Paso 2)
+             ════════════════════════════════ -->
+        <div id="screen-producto-destino" class="screen">
+
+          <!-- Title -->
+          <div class="bg-white px-4 pt-6 pb-2">
+            <h1 class="text-[26px] font-bold text-gray-900 leading-tight">Producto de destino</h1>
+            <p class="text-[13px] text-gray-400 mt-[3px]">Elige un beneficiario inscrito o uno nuevo</p>
+          </div>
+
+          <!-- Inscribir beneficiario link -->
+          <div class="bg-white px-4 pt-3 pb-4">
+            <button type="button" class="flex items-center gap-[6px] text-[#1B3180] text-[13px] font-semibold">
+              <span class="w-[20px] h-[20px] rounded-full border-2 border-[#1B3180] flex items-center justify-center flex-shrink-0" style="font-size:15px; line-height:1;">+</span>
+              <span class="underline underline-offset-2">Inscribir beneficiario</span>
+            </button>
+          </div>
+
+          <!-- Search bar -->
+          <div class="px-4 pb-3 bg-white">
+            <div class="flex items-center gap-3 rounded-[14px] px-4 py-3" style="background:#F5F6FA; border: 1px solid #ECEEF5;">
+              <input type="text" placeholder="Buscar beneficiario por nombre"
+                class="flex-1 bg-transparent text-[13px] text-gray-500 outline-none placeholder-gray-400"
+                id="search-beneficiario" aria-label="Buscar beneficiario"/>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Beneficiaries list -->
+          <div class="flex-1 overflow-y-auto scroll-hide">
+            <div id="beneficiarios-list" class="flex flex-col gap-[10px] px-4 pb-4">
+
+              <!-- LM -->
+              <div class="bg-white rounded-[16px] flex items-center gap-3 px-4 py-4" style="border: 1px solid #ECEEF5;">
+                <div class="w-[42px] h-[42px] rounded-[12px] flex items-center justify-center flex-shrink-0 font-bold text-[13px] text-white" style="background: #7C86D4;">LM</div>
+                <div class="flex-1">
+                  <p class="font-semibold text-[13px] text-gray-900">Leonardo Fabio Martínez</p>
+                  <p class="text-[11px] text-gray-400 mt-[1px]">Bancolombia <span class="font-semibold text-gray-700">807-000321-15</span></p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+
+              <!-- LL -->
+              <div class="bg-white rounded-[16px] flex items-center gap-3 px-4 py-4" style="border: 1px solid #ECEEF5;">
+                <div class="w-[42px] h-[42px] rounded-[12px] flex items-center justify-center flex-shrink-0 font-bold text-[13px] text-white" style="background: #9BC8C4;">LL</div>
+                <div class="flex-1">
+                  <p class="font-semibold text-[13px] text-gray-900">Lupita López</p>
+                  <p class="text-[11px] text-gray-400 mt-[1px]">Bancolombia <span class="font-semibold text-gray-700">107-000351-25</span></p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+
+              <!-- MP -->
+              <div class="bg-white rounded-[16px] flex items-center gap-3 px-4 py-4" style="border: 1px solid #ECEEF5;">
+                <div class="w-[42px] h-[42px] rounded-[12px] flex items-center justify-center flex-shrink-0 font-bold text-[13px] text-white" style="background: #C8A96E;">MP</div>
+                <div class="flex-1">
+                  <p class="font-semibold text-[13px] text-gray-900">Marco Paez</p>
+                  <p class="text-[11px] text-gray-400 mt-[1px]">Davivienda <span class="font-semibold text-gray-700">808-000340-15</span></p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+
+              <!-- NO -->
+              <div class="bg-white rounded-[16px] flex items-center gap-3 px-4 py-4" style="border: 1px solid #ECEEF5;">
+                <div class="w-[42px] h-[42px] rounded-[12px] flex items-center justify-center flex-shrink-0 font-bold text-[13px]" style="background: #E8EAF0; color: #6B7280;">NO</div>
+                <div class="flex-1">
+                  <p class="font-semibold text-[13px] text-gray-900">Natalia Osorio</p>
+                  <p class="text-[11px] text-gray-400 mt-[1px]">BBVA <span class="font-semibold text-gray-700">809-000340-20</span></p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+
+              <!-- JJ -->
+              <div class="bg-white rounded-[16px] flex items-center gap-3 px-4 py-4" style="border: 1px solid #ECEEF5;">
+                <div class="w-[42px] h-[42px] rounded-[12px] flex items-center justify-center flex-shrink-0 font-bold text-[13px] text-white" style="background: #6EC8B4;">JJ</div>
+                <div class="flex-1">
+                  <p class="font-semibold text-[13px] text-gray-900">Roberto Carlos</p>
+                  <p class="text-[11px] text-gray-400 mt-[1px]">BBVA <span class="font-semibold text-gray-700">857-000377-15</span></p>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- /screen-producto-destino -->
+
+        <!-- ══════════════════════════════════════════
+             SCREEN: MONTO A TRANSFERIR (Paso 2/4)
+             ══════════════════════════════════════════ -->
+        <div id="screen-monto-transferir" class="screen" style="overflow:hidden;">
+
+          <!-- White top section -->
+          <div class="bg-white px-5 pt-8 pb-5 flex flex-col items-center">
+            <div class="w-full">
+              <h1 class="text-[26px] font-bold text-gray-900 leading-tight">Monto a transferir</h1>
+              <p class="text-[13px] text-gray-400 mt-[3px]">Digita el monto que deseas transferir</p>
+            </div>
+
+            <!-- Amount display (tap to open keypad) -->
+            <div class="w-full mt-8 flex flex-col items-center">
+              <button type="button" id="monto-display-btn" aria-label="Introducir monto"
+                style="background:none;border:none;cursor:text;padding:0;width:100%;display:flex;flex-direction:column;align-items:center;">
+                <span id="monto-display" class="font-bold text-gray-900 tracking-tight leading-none" style="font-size: 52px;">$0</span>
+              </button>
+              <div class="w-full mt-4" style="height:1px; background:#E8EAF0;"></div>
+              <div id="monto-disponible-wrap" class="flex items-center gap-[5px] mt-2">
+                <svg id="monto-warn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                     class="w-[14px] h-[14px] text-red-500 hidden flex-shrink-0" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                </svg>
+                <span id="monto-disponible-text" class="text-[12px]" style="color:#9CA3AF;">Disponible $2.343.365</span>
+              </div>
+            </div>
+
+            <!-- Cost badge -->
+            <div class="mt-5 flex items-center gap-[7px] px-4 py-[7px] rounded-full" style="background:#EBF0FF;">
+              <span class="text-[12px]" style="color:#3B5BDB;">Costo de la transferencia $12.350</span>
+              <div class="w-[15px] h-[15px] rounded-full border flex items-center justify-center flex-shrink-0"
+                   style="border-color:#3B5BDB;" aria-label="Información de costo">
+                <span style="font-size:9px; font-weight:700; color:#3B5BDB; line-height:1;">i</span>
+              </div>
+            </div>
+
+            <!-- Continuar button -->
+            <button type="button" id="btn-continuar-monto"
+              class="mt-5 w-full rounded-[16px] py-4 text-[15px] font-semibold"
+              style="background:#E4E6EF; color:#A8AABC; transition: background 0.2s, color 0.2s;"
+              disabled aria-disabled="true">
+              Continuar
+            </button>
+          </div>
+
+          <!-- Gray keypad section (hidden until user taps the amount) -->
+          <div id="keypad-section" class="flex-1 flex flex-col justify-center" style="background:#EEF0F7; padding: 8px 14px 14px; display:none;">
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:9px;">
+
+              <!-- Row 1 -->
+              <button type="button" class="keypad-btn" data-key="1"><span class="keypad-digit">1</span></button>
+              <button type="button" class="keypad-btn" data-key="2">
+                <span class="keypad-digit">2</span><span class="keypad-sub">ABC</span>
+              </button>
+              <button type="button" class="keypad-btn" data-key="3">
+                <span class="keypad-digit">3</span><span class="keypad-sub">DEF</span>
+              </button>
+
+              <!-- Row 2 -->
+              <button type="button" class="keypad-btn" data-key="4">
+                <span class="keypad-digit">4</span><span class="keypad-sub">GHI</span>
+              </button>
+              <button type="button" class="keypad-btn" data-key="5">
+                <span class="keypad-digit">5</span><span class="keypad-sub">JKL</span>
+              </button>
+              <button type="button" class="keypad-btn" data-key="6">
+                <span class="keypad-digit">6</span><span class="keypad-sub">MNO</span>
+              </button>
+
+              <!-- Row 3 -->
+              <button type="button" class="keypad-btn" data-key="7">
+                <span class="keypad-digit">7</span><span class="keypad-sub">PQRS</span>
+              </button>
+              <button type="button" class="keypad-btn" data-key="8">
+                <span class="keypad-digit">8</span><span class="keypad-sub">TUV</span>
+              </button>
+              <button type="button" class="keypad-btn" data-key="9">
+                <span class="keypad-digit">9</span><span class="keypad-sub">WXYZ</span>
+              </button>
+
+              <!-- Row 4 -->
+              <div class="keypad-empty"></div>
+              <button type="button" class="keypad-btn" data-key="0"><span class="keypad-digit">0</span></button>
+              <button type="button" class="keypad-btn" id="keypad-del" aria-label="Borrar">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" style="color:#374151;" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6H9.5a1 1 0 00-.77.36L3 12l5.73 5.64A1 1 0 009.5 18H20a1 1 0 001-1V7a1 1 0 00-1-1z"/>
+                  <line x1="13" y1="10" x2="17" y2="14"/><line x1="17" y1="10" x2="13" y2="14"/>
+                </svg>
+              </button>
+
+            </div>
+          </div>
+        </div><!-- /screen-monto-transferir -->
+
+        <!-- ══════════════════════════════════════════
+             SCREEN: CONFIRMAR TRANSFERENCIA (Paso 4/4)
+             ══════════════════════════════════════════ -->
+        <div id="screen-confirmar" class="screen">
+          <!-- Scrollable body -->
+          <div class="flex-1 overflow-y-auto scroll-hide" style="background:#F0F2F8;">
+            <div class="bg-white px-4 pt-6 pb-5">
+              <h1 class="text-[26px] font-bold text-gray-900 leading-tight">Confirma la transferencia</h1>
+              <p class="text-[13px] text-gray-400 mt-[3px]">Revisa los datos que ingresaste</p>
+            </div>
+            <div class="px-4 pt-5 pb-8">
+              <div class="bg-white rounded-[20px]" style="border:1px solid #ECEEF5;">
+
+                <!-- Monto -->
+                <div class="px-4 pt-4 pb-3 flex items-start justify-between">
+                  <div>
+                    <p class="text-[12px] text-gray-400 mb-[4px]">Monto de la transferencia</p>
+                    <p id="confirm-monto" class="font-bold text-[22px] text-gray-900">$0</p>
+                  </div>
+                  <button type="button" class="mt-1 p-1" aria-label="Editar monto" data-action="edit-monto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                  </button>
+                </div>
+                <div style="height:1px; background:#F0F2F7; margin:0 16px;"></div>
+
+                <!-- Producto destino -->
+                <div class="px-4 pt-3 pb-3 flex items-start justify-between">
+                  <div>
+                    <p class="text-[12px] text-gray-400 mb-[4px]">Producto destino</p>
+                    <p id="confirm-dest-num" class="font-bold text-[15px] text-gray-900">...</p>
+                    <p id="confirm-dest-info" class="text-[11px] text-gray-400 mt-[2px]">...</p>
+                  </div>
+                  <button type="button" class="mt-1 p-1" aria-label="Editar destino" data-action="edit-destino">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                  </button>
+                </div>
+                <div style="height:1px; background:#F0F2F7; margin:0 16px;"></div>
+
+                <!-- Producto origen -->
+                <div class="px-4 pt-3 pb-3 flex items-start justify-between">
+                  <div>
+                    <p class="text-[12px] text-gray-400 mb-[4px]">Producto origen</p>
+                    <p id="confirm-orig-num" class="font-bold text-[15px] text-gray-900">...</p>
+                    <p id="confirm-orig-info" class="text-[11px] text-gray-400 mt-[2px]">...</p>
+                  </div>
+                  <button type="button" class="mt-1 p-1" aria-label="Editar origen" data-action="edit-origen">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                  </button>
+                </div>
+                <div style="height:1px; background:#F0F2F7; margin:0 16px;"></div>
+
+                <!-- Costo -->
+                <div class="px-4 pt-3 pb-4">
+                  <p class="text-[12px] text-gray-400 mb-[4px]">Costo de la transacción</p>
+                  <p class="font-bold text-[15px] text-gray-900">$12.350</p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <!-- Transferir button (pinned bottom) -->
+          <div class="px-4 py-4 flex-shrink-0 bg-white" style="border-top:1px solid #ECEEF5; box-shadow:0 -2px 12px rgba(0,0,0,0.06);">
+            <button type="button" id="btn-transferir"
+              class="w-full rounded-[16px] py-4 text-[15px] font-semibold flex items-center justify-center gap-2"
+              style="background:#1B3180; color:white;">
+              Transferir
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div><!-- /screen-confirmar -->
+
+        <!-- ══════════════════════════════════════════
+             SCREEN: PROCESANDO (loading)
+             ══════════════════════════════════════════ -->
+        <div id="screen-procesando" class="screen" style="background:#3C4F72;">
+          <div class="flex-1 flex flex-col items-center justify-center gap-7 px-8">
+            <!-- Spinner ring -->
+            <div style="width:72px;height:72px;border-radius:50%;border:5px solid rgba(255,255,255,0.18);border-top-color:white;animation:spin 1s linear infinite;"></div>
+            <p style="color:white; text-align:center; font-size:16px; line-height:1.5;">
+              Procesando tu transferencia<br>de forma segura
+            </p>
+          </div>
+        </div><!-- /screen-procesando -->
+
+        <!-- ══════════════════════════════════════════
+             SCREEN: ÉXITO
+             ══════════════════════════════════════════ -->
+        <div id="screen-exito" class="screen">
+          <div class="flex-1 overflow-y-auto scroll-hide" style="background:#F4F5FB;">
+
+            <!-- Logo header -->
+            <div class="flex items-center justify-center gap-2 pt-8 pb-2">
+              <div class="w-[42px] h-[42px] rounded-full overflow-hidden flex-shrink-0">
+                <svg viewBox="0 0 46 46" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="23" cy="23" r="22" fill="#1B3180"/>
+                  <path d="M16 10 Q18 8 21 9 L22 14 Q24 16 22 20 L20 26 Q19 30 21 33 L20 36 Q17 35 15 32 Q12 28 13 22 Q12 17 16 10Z" fill="#FFD700" opacity="0.85"/>
+                  <path d="M24 9 Q27 8 29 10 L30 14 Q31 16 29 18 L28 20 Q30 22 29 25 L27 27 Q25 24 24 20 L23 15 Z" fill="#FFD700" opacity="0.7"/>
+                  <ellipse cx="23" cy="23" rx="14" ry="22" fill="none" stroke="rgba(255,215,0,0.35)" stroke-width="1"/>
+                  <line x1="1" y1="23" x2="45" y2="23" stroke="rgba(255,215,0,0.35)" stroke-width="1"/>
+                  <circle cx="23" cy="23" r="22" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-[#1B3180] font-bold text-[15px] leading-tight">Mundo Mujer</div>
+                <div class="text-[#F5A800] text-[10px] font-semibold leading-tight">El Banco de la Comunidad</div>
+              </div>
+            </div>
+
+            <!-- Success body -->
+            <div class="flex flex-col items-center px-5 pt-4">
+              <!-- Green check -->
+              <div class="w-[58px] h-[58px] rounded-full flex items-center justify-center" style="background:#22C55E;">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <h1 class="text-[24px] font-bold text-gray-900 mt-4 text-center leading-tight">¡Todo salió bien!</h1>
+              <p class="text-[13px] text-gray-400 text-center mt-1">Tu transferencia fue realizada con éxito.</p>
+
+              <p class="text-[12px] text-gray-400 mt-6">Enviaste el valor de</p>
+              <span id="exito-monto" class="font-bold text-gray-900 tracking-tight leading-none mt-1" style="font-size:38px;">$0</span>
+              <p id="exito-transid" class="text-[12px] font-semibold text-gray-600 mt-3">No. transacción: --</p>
+              <p id="exito-fecha" class="text-[11px] text-gray-400 mt-[3px]">--</p>
+
+              <!-- Actions: download + share -->
+              <div class="flex items-center gap-8 mt-5">
+                <button type="button" aria-label="Descargar comprobante">
+                  <div class="w-[46px] h-[46px] rounded-full flex items-center justify-center bg-white" style="border:1px solid #ECEEF5; box-shadow:0 1px 6px rgba(0,0,0,0.07);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#1B3180]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                  </div>
+                </button>
+                <button type="button" aria-label="Compartir">
+                  <div class="w-[46px] h-[46px] rounded-full flex items-center justify-center bg-white" style="border:1px solid #ECEEF5; box-shadow:0 1px 6px rgba(0,0,0,0.07);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-[#1B3180]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                    </svg>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Detail card -->
+            <div class="mx-4 mt-5 bg-white rounded-[18px]" style="border:1px solid #ECEEF5;">
+              <div class="px-4 pt-4 pb-3">
+                <p class="text-[11px] text-gray-400 mb-[3px]">Producto destino</p>
+                <p id="exito-dest-num" class="font-bold text-[14px] text-gray-900">...</p>
+                <p id="exito-dest-info" class="text-[11px] text-gray-400 mt-[2px]">...</p>
+              </div>
+              <div style="height:1px; background:#F0F2F7; margin:0 16px;"></div>
+              <div class="px-4 pt-3 pb-4">
+                <p class="text-[11px] text-gray-400 mb-[3px]">Producto origen</p>
+                <p id="exito-orig-num" class="font-bold text-[14px] text-gray-900">...</p>
+                <p id="exito-orig-info" class="text-[11px] text-gray-400 mt-[2px]">...</p>
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="px-4 mt-5 pb-10 flex flex-col gap-3">
+              <button type="button" id="btn-otra-transferencia"
+                class="w-full rounded-[16px] py-4 text-[15px] font-semibold text-white"
+                style="background:#1B3180;">
+                Hacer otra transferencia
+              </button>
+              <button type="button" id="btn-finalizar"
+                class="w-full rounded-[16px] py-4 text-[15px] font-semibold"
+                style="border:1.5px solid #1B3180; color:#1B3180; background:white;">
+                Finalizar
+              </button>
+              <button type="button" id="btn-guardar-plantilla"
+                class="flex items-center justify-center gap-2 text-[13px] text-[#1B3180] font-semibold py-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                </svg>
+                Guardar plantilla de transferencia
+              </button>
+            </div>
+
+          </div>
+        </div><!-- /screen-exito -->
+
+      </div><!-- /app-scroll -->
+
+      <!-- ── STEP BAR ── -->
+      <div id="step-bar" class="bg-white px-5 py-4 flex-shrink-0 items-center gap-4" style="border-top: 1px solid #ECEEF5; box-shadow: 0 -2px 12px rgba(0,0,0,0.06);">
+        <span id="step-label" class="text-[#1B3180] font-bold text-[13px] whitespace-nowrap flex-shrink-0">Paso 1 de 4</span>
+        <div class="flex-1 h-[5px] rounded-full overflow-hidden" style="background: #E8EAF0;">
+          <div id="step-progress" class="h-full rounded-full" style="background: #1B3180; width: 25%; transition: width 0.3s;"></div>
+        </div>
+      </div>
+
+      <!-- ── BOTTOM NAV (secondary screens) ── -->
+      <nav id="bottom-nav" class="bg-white flex-shrink-0 flex items-stretch" role="navigation" aria-label="Navegación principal"
+           style="border-top: 1px solid #ECEEF5; box-shadow: 0 -2px 12px rgba(0,0,0,0.06);">
+        <!-- Inicio -->
+        <button type="button" class="bnav-item" data-nav="home" aria-label="Inicio">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span class="bnav-label">Inicio</span>
+        </button>
+        <!-- Pagar -->
+        <button type="button" class="bnav-item" data-nav="pagar" aria-label="Pagar">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+          </svg>
+          <span class="bnav-label">Pagar</span>
+        </button>
+        <!-- Transferir (active) -->
+        <button type="button" class="bnav-item" data-nav="transferencias" aria-label="Transferir">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-400" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+          </svg>
+          <span class="bnav-label">Transferir</span>
+        </button>
+        <!-- Menú -->
+        <button type="button" class="bnav-item" data-nav="menu" aria-label="Menú">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span class="bnav-label">Menú</span>
+        </button>
+      </nav>
+    </div><!-- /mobile frame -->
+
+    <script>
+      // ── Balance toggle ──
+      (function () {
+        var btn = document.getElementById('toggle-balance');
+        var balanceText = btn && btn.closest('.mt-4').querySelector('span');
+        var visible = true;
+        var original = '$2.343.365,26';
+        if (btn) {
+          btn.addEventListener('click', function () {
+            visible = !visible;
+            balanceText.textContent = visible ? original : '••••••••••';
+          });
+        }
+      })();
+
+      // ── Screen navigation + Monto keypad ──
+      (function () {
+
+        // ── Transfer flow state ──
+        var accounts = [
+          { name: 'María López', label: 'Cuenta personal',  type: 'Ahorro', numFull: '405-665897-6777', numMasked: '****-665897-6777' },
+          { name: 'María López', label: 'Cuenta de negocio', type: 'Ahorro', numFull: '405-665432-5643', numMasked: '****-665432-5643' },
+        ];
+        var beneficiaries = [
+          { name: 'Leonardo Fabio Martínez', bank: 'Bancolombia', type: 'Ahorro', numFull: '807-000321-15', numMasked: '***-000321-15' },
+          { name: 'Lupita López',            bank: 'Bancolombia', type: 'Ahorro', numFull: '107-000351-25', numMasked: '***-000351-25' },
+          { name: 'Marco Paez',              bank: 'Davivienda',  type: 'Ahorro', numFull: '808-000340-15', numMasked: '***-000340-15' },
+          { name: 'Natalia Osorio',          bank: 'BBVA',        type: 'Ahorro', numFull: '809-000340-20', numMasked: '***-000340-20' },
+          { name: 'Roberto Carlos',          bank: 'BBVA',        type: 'Ahorro', numFull: '857-000377-15', numMasked: '***-000377-15' },
+        ];
+        var selectedAccount     = accounts[0];
+        var selectedBeneficiary = beneficiaries[0];
+        var montoAmount = 0;
+
+        // ── DOM refs ──
+        var screens = {
+          'home':               document.getElementById('screen-home'),
+          'transferencias':     document.getElementById('screen-transferencias'),
+          'producto-origen':    document.getElementById('screen-producto-origen'),
+          'producto-destino':   document.getElementById('screen-producto-destino'),
+          'monto-transferir':   document.getElementById('screen-monto-transferir'),
+          'confirmar':          document.getElementById('screen-confirmar'),
+          'procesando':         document.getElementById('screen-procesando'),
+          'exito':              document.getElementById('screen-exito'),
+        };
+        var headerMain    = document.getElementById('header-main');
+        var headerSubflow = document.getElementById('header-subflow');
+        var bottomNav     = document.getElementById('bottom-nav');
+        var stepBar       = document.getElementById('step-bar');
+        var stepLabel     = document.getElementById('step-label');
+        var stepProgress  = document.getElementById('step-progress');
+        var scroll        = document.getElementById('app-scroll');
+
+        var subflowScreens   = ['producto-origen', 'producto-destino', 'monto-transferir', 'confirmar'];
+        var bottomNavScreens = ['transferencias'];
+        var noChrome         = ['procesando', 'exito'];
+
+        var stepConfig = {
+          'producto-origen':  { label: 'Paso 1 de 4', width: '25%',  back: 'transferencias' },
+          'producto-destino': { label: 'Paso 2 de 4', width: '50%',  back: 'producto-origen' },
+          'monto-transferir': { label: 'Paso 3 de 4', width: '75%',  back: 'producto-destino' },
+          'confirmar':        { label: 'Paso 4 de 4', width: '100%', back: 'monto-transferir' },
+        };
+
+        // ── Monto keypad state ──
+        var montoDigits = '';
+        var DISPONIBLE  = 2343365;
+        var COSTO       = 12350;
+
+        function formatCOP(n) {
+          return '$' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function updateMonto() {
+          var amount       = montoDigits === '' ? 0 : parseInt(montoDigits, 10);
+          var dispEl       = document.getElementById('monto-display');
+          var dispTxt      = document.getElementById('monto-disponible-text');
+          var warnIcon     = document.getElementById('monto-warn-icon');
+          var btnCont      = document.getElementById('btn-continuar-monto');
+          if (!dispEl) return;
+          montoAmount = amount;
+          dispEl.textContent = formatCOP(amount);
+          var isError = amount > 0 && (amount + COSTO) > DISPONIBLE;
+          dispTxt.textContent = 'Disponible ' + formatCOP(DISPONIBLE);
+          dispTxt.style.color = isError ? '#EF4444' : '#9CA3AF';
+          warnIcon.classList.toggle('hidden', !isError);
+          var isValid = amount > 0 && !isError;
+          btnCont.disabled = !isValid;
+          btnCont.setAttribute('aria-disabled', String(!isValid));
+          btnCont.style.background = isValid ? '#1B3180' : '#E4E6EF';
+          btnCont.style.color      = isValid ? '#FFFFFF'  : '#A8AABC';
+        }
+
+        function showKeypad() {
+          var ks = document.getElementById('keypad-section');
+          if (ks) ks.style.display = 'flex';
+        }
+        function hideKeypad() {
+          var ks = document.getElementById('keypad-section');
+          if (ks) ks.style.display = 'none';
+        }
+        function resetMonto() {
+          montoDigits = '';
+          montoAmount = 0;
+          hideKeypad();
+          updateMonto();
+        }
+
+        // ── Populate confirmar screen ──
+        function populateConfirmar() {
+          document.getElementById('confirm-monto').textContent    = formatCOP(montoAmount);
+          document.getElementById('confirm-dest-num').textContent  = selectedBeneficiary.numMasked;
+          document.getElementById('confirm-dest-info').textContent = selectedBeneficiary.name + ' - ' + selectedBeneficiary.bank;
+          document.getElementById('confirm-orig-num').textContent  = selectedAccount.numMasked;
+          document.getElementById('confirm-orig-info').textContent = selectedAccount.name + ' - ' + selectedAccount.label;
+        }
+
+        // ── Populate exito screen ──
+        function populateExito() {
+          var pad    = function (n) { return String(n).padStart(2, '0'); };
+          var months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+          var now    = new Date();
+          var fecha  = pad(now.getDate()) + '/' + months[now.getMonth()] + '/' + now.getFullYear()
+                     + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+          var txId   = Math.floor(1000000 + Math.random() * 9000000);
+          document.getElementById('exito-monto').textContent    = formatCOP(montoAmount);
+          document.getElementById('exito-transid').textContent  = 'No. transacción: ' + txId;
+          document.getElementById('exito-fecha').textContent    = fecha;
+          document.getElementById('exito-dest-num').textContent  = selectedBeneficiary.numMasked;
+          document.getElementById('exito-dest-info').textContent = selectedBeneficiary.name + ' - ' + selectedBeneficiary.bank;
+          document.getElementById('exito-orig-num').textContent  = selectedAccount.numMasked;
+          document.getElementById('exito-orig-info').textContent = selectedAccount.name + ' - Mi cuenta';
+        }
+
+        // ── Navigate ──
+        function navigate(id) {
+          var isNoChrome = noChrome.indexOf(id) !== -1;
+          var isSubflow  = !isNoChrome && subflowScreens.indexOf(id) !== -1;
+
+          // Toggle screens
+          Object.keys(screens).forEach(function (k) {
+            if (screens[k]) screens[k].classList.toggle('active', k === id);
+          });
+
+          // Chrome visibility
+          headerMain.style.display    = (isSubflow || isNoChrome) ? 'none' : '';
+          headerSubflow.style.display = isSubflow ? 'flex' : 'none';
+          bottomNav.classList.toggle('visible', !isNoChrome && bottomNavScreens.indexOf(id) !== -1);
+
+          // Step bar
+          var cfg = stepConfig[id];
+          if (cfg && !isNoChrome) {
+            stepBar.style.display    = 'flex';
+            stepLabel.textContent    = cfg.label;
+            stepProgress.style.width = cfg.width;
+          } else {
+            stepBar.style.display = 'none';
+          }
+
+          // Bottom nav highlight
+          document.querySelectorAll('.bnav-item').forEach(function (item) {
+            var active = item.getAttribute('data-nav') === id;
+            item.querySelectorAll('svg').forEach(function (s) { s.style.color = active ? '#1B3180' : ''; });
+            item.querySelectorAll('.bnav-label').forEach(function (l) { l.classList.toggle('active-label', active); });
+          });
+
+          // Volver target
+          if (cfg && cfg.back) {
+            document.getElementById('btn-volver').onclick = function () { navigate(cfg.back); };
+          }
+
+          // Screen-specific hooks
+          if (id === 'monto-transferir') resetMonto();
+          if (id === 'confirmar')        populateConfirmar();
+          if (scroll && id !== 'monto-transferir') scroll.scrollTop = 0;
+        }
+
+        // ── Event wiring ──
+
+        // X button
+        document.getElementById('btn-cerrar').addEventListener('click', function () { navigate('home'); });
+
+        // Dashboard → transferencias
+        var dashTransferirBtn = document.querySelector('[data-action="go-transferencias"]');
+        if (dashTransferirBtn) dashTransferirBtn.addEventListener('click', function () { navigate('transferencias'); });
+
+        // Transferencias → producto-origen
+        var cuentaMmBtn = document.querySelector('[data-action="go-producto-origen"]');
+        if (cuentaMmBtn) cuentaMmBtn.addEventListener('click', function () { navigate('producto-origen'); });
+
+        // Account cards → producto-destino (track which account)
+        document.querySelectorAll('[data-action="go-producto-destino"]').forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            selectedAccount = accounts[idx] || accounts[0];
+            navigate('producto-destino');
+          });
+        });
+
+        // Beneficiary cards → monto-transferir (track which beneficiary)
+        document.querySelectorAll('#beneficiarios-list > div').forEach(function (card, idx) {
+          card.addEventListener('click', function () {
+            selectedBeneficiary = beneficiaries[idx] || beneficiaries[0];
+            navigate('monto-transferir');
+          });
+          card.style.cursor = 'pointer';
+        });
+
+        // Search filter
+        var searchInput = document.getElementById('search-beneficiario');
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            var q = this.value.trim().toLowerCase();
+            document.querySelectorAll('#beneficiarios-list > div').forEach(function (card) {
+              card.style.display = (!q || card.textContent.toLowerCase().includes(q)) ? '' : 'none';
+            });
+          });
+        }
+
+        // Monto display tap → show keypad
+        var montoDisplayBtn = document.getElementById('monto-display-btn');
+        if (montoDisplayBtn) {
+          montoDisplayBtn.addEventListener('click', function () { showKeypad(); });
+        }
+
+        // Keypad digit buttons
+        document.querySelectorAll('.keypad-btn[data-key]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-key');
+            if (key === '0' && montoDigits === '') return;
+            if (montoDigits.length >= 10) return;
+            montoDigits += key;
+            updateMonto();
+          });
+        });
+
+        // Keypad delete
+        var delBtn = document.getElementById('keypad-del');
+        if (delBtn) {
+          delBtn.addEventListener('click', function () {
+            montoDigits = montoDigits.slice(0, -1);
+            updateMonto();
+          });
+        }
+
+        // Continuar → confirmar
+        var btnContinuarMonto = document.getElementById('btn-continuar-monto');
+        if (btnContinuarMonto) {
+          btnContinuarMonto.addEventListener('click', function () {
+            if (!btnContinuarMonto.disabled) navigate('confirmar');
+          });
+        }
+
+        // Edit buttons inside confirmar card
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+          if (action === 'edit-monto')   navigate('monto-transferir');
+          if (action === 'edit-destino') navigate('producto-destino');
+          if (action === 'edit-origen')  navigate('producto-origen');
+        });
+
+        // Transferir → procesando → exito
+        var btnTransferir = document.getElementById('btn-transferir');
+        if (btnTransferir) {
+          btnTransferir.addEventListener('click', function () {
+            navigate('procesando');
+            var delay = 1200 + Math.random() * 800;
+            setTimeout(function () {
+              populateExito();
+              navigate('exito');
+            }, delay);
+          });
+        }
+
+        // Otra transferencia
+        var btnOtra = document.getElementById('btn-otra-transferencia');
+        if (btnOtra) btnOtra.addEventListener('click', function () { navigate('transferencias'); });
+
+        // Finalizar
+        var btnFinalizar = document.getElementById('btn-finalizar');
+        if (btnFinalizar) btnFinalizar.addEventListener('click', function () { navigate('home'); });
+
+        // Bottom nav
+        document.querySelectorAll('[data-nav]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-nav');
+            if (target === 'home') navigate('home');
+            else if (screens[target]) navigate(target);
+          });
+        });
+
+        navigate('home');
+      })();
+    </script>
+  </body>
+</html>

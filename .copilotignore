@@ -1,0 +1,45 @@
+# Secretos y configuraciones sensibles
+.env
+.env.local
+.env.*
+*.key
+*.pem
+*.secret
+secrets/
+credentials/
+config/secrets/
+
+# Código legacy crítico (según política de tu empresa)
+legacy/
+old_code/
+deprecated/
+critical_legacy/
+
+# Archivos generados (no necesitan contexto)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+dist/
+build/
+*.egg-info/
+.venv/
+venv/
+
+# Datos sensibles
+data/personal/
+*.csv
+*.xlsx
+*.json  # Si contiene datos sensibles
+logs/
+*.log
+
+# Archivos de configuración con secretos
+config/production.py
+settings/local.py
+
+# Cualquier archivo con "secret", "password", "token" en nombre
+*secret*
+*password*
+*token*
+*credential*
